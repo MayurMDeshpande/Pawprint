@@ -72,4 +72,10 @@ app.use((err, req, res, next) => {
 // Create the table if needed, then start listening.
 const schema = await readFile(new URL('./db/schema.sql', import.meta.url), 'utf8');
 await pool.query(schema);
-app.listen(PORT, () => console.log(`API listening on port ${PORT}`));
+app.listen(PORT, (err) => {
+  if (err) {
+    console.error(`Could not start on port ${PORT}:`, err.code, err.message);
+    process.exit(1);
+  }
+  console.log(`API listening on port ${PORT}`);
+});
